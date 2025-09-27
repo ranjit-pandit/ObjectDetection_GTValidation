@@ -7,7 +7,41 @@ in various formats and coordinate systems.
 
 import numpy as np
 from typing import Dict, List, Tuple, Union
-from loguru import logger
+
+# Optional imports
+try:
+    from loguru import logger
+    LOGURU_AVAILABLE = True
+except ImportError:
+    LOGURU_AVAILABLE = False
+
+# Optional sklearn import for advanced metrics
+try:
+    from sklearn.metrics import average_precision_score
+    SKLEARN_AVAILABLE = True
+except ImportError:
+    SKLEARN_AVAILABLE = False
+
+def _log_info(msg):
+    """Simple logging function"""
+    if LOGURU_AVAILABLE:
+        logger.info(msg)
+    else:
+        print(f"[INFO] {msg}")
+
+def _log_error(msg):
+    """Simple error logging function"""
+    if LOGURU_AVAILABLE:
+        logger.error(msg)
+    else:
+        print(f"[ERROR] {msg}")
+
+def _log_warning(msg):
+    """Simple warning logging function"""
+    if LOGURU_AVAILABLE:
+        logger.warning(msg)
+    else:
+        print(f"[WARNING] {msg}")
 
 
 class IoUCalculator:
@@ -17,7 +51,9 @@ class IoUCalculator:
     
     def __init__(self):
         """Initialize IoUCalculator"""
-        logger.info("IoUCalculator initialized")
+        _log_info("IoUCalculator initialized")
+        if not SKLEARN_AVAILABLE:
+            _log_warning("scikit-learn not available. Some advanced metrics will be disabled.")
     
     def calculate_iou(self, bbox1: Dict[str, float], bbox2: Dict[str, float]) -> float:
         """
@@ -60,10 +96,10 @@ class IoUCalculator:
             return max(0.0, min(1.0, iou))  # Clamp to [0, 1]
             
         except KeyError as e:
-            logger.error(f"Missing bbox coordinate: {e}")
+            _log_error(f"Missing bbox coordinate: {e}")
             return 0.0
         except Exception as e:
-            logger.error(f"Error calculating IoU: {str(e)}")
+            _log_error(f"Error calculating IoU: {str(e)}")
             return 0.0
     
     def calculate_iou_matrix(self, bboxes1: List[Dict[str, float]], bboxes2: List[Dict[str, float]]) -> np.ndarray:

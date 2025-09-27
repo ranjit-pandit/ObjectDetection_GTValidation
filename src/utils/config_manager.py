@@ -8,8 +8,35 @@ and validation system.
 import yaml
 import json
 from pathlib import Path
-from typing import Dict, Any, Optional, Union
-from loguru import logger
+from typing import Dict, Any, Optional, Union, List
+
+# Optional loguru import
+try:
+    from loguru import logger
+    LOGURU_AVAILABLE = True
+except ImportError:
+    LOGURU_AVAILABLE = False
+
+def _log_info(msg):
+    """Simple logging function"""
+    if LOGURU_AVAILABLE:
+        logger.info(msg)
+    else:
+        print(f"[INFO] {msg}")
+
+def _log_error(msg):
+    """Simple error logging function"""
+    if LOGURU_AVAILABLE:
+        logger.error(msg)
+    else:
+        print(f"[ERROR] {msg}")
+
+def _log_warning(msg):
+    """Simple warning logging function"""
+    if LOGURU_AVAILABLE:
+        logger.warning(msg)
+    else:
+        print(f"[WARNING] {msg}")
 
 
 class ConfigManager:

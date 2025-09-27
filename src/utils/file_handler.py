@@ -10,9 +10,41 @@ import json
 import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Dict, List, Union, Tuple, Optional, Any
-import pandas as pd
 import numpy as np
-from loguru import logger
+
+# Optional imports
+try:
+    import pandas as pd
+    PANDAS_AVAILABLE = True
+except ImportError:
+    PANDAS_AVAILABLE = False
+
+try:
+    from loguru import logger
+    LOGURU_AVAILABLE = True
+except ImportError:
+    LOGURU_AVAILABLE = False
+
+def _log_info(msg):
+    """Simple logging function"""
+    if LOGURU_AVAILABLE:
+        logger.info(msg)
+    else:
+        print(f"[INFO] {msg}")
+
+def _log_error(msg):
+    """Simple error logging function"""
+    if LOGURU_AVAILABLE:
+        logger.error(msg)
+    else:
+        print(f"[ERROR] {msg}")
+
+def _log_warning(msg):
+    """Simple warning logging function"""
+    if LOGURU_AVAILABLE:
+        logger.warning(msg)
+    else:
+        print(f"[WARNING] {msg}")
 
 
 class FileHandler:
@@ -22,7 +54,7 @@ class FileHandler:
     
     def __init__(self):
         """Initialize FileHandler"""
-        logger.info("FileHandler initialized")
+        _log_info("FileHandler initialized")
     
     def load_image(self, image_path: str) -> Tuple[np.ndarray, Tuple[int, int, int]]:
         """
