@@ -1,0 +1,74 @@
+# Default Configuration for Object Detection Ground Truth Validation
+
+# Detection settings
+detection:
+  model_path: "yolov8n.pt"
+  confidence_threshold: 0.5
+  iou_threshold: 0.45
+  max_detections: 300
+  classes:
+    - person
+    - car
+    - motorcycle
+    - bus
+    - truck
+    - bicycle
+
+# Validation settings
+validation:
+  iou_thresholds: [0.5, 0.7, 0.9]
+  confidence_thresholds: [0.1, 0.3, 0.5, 0.7, 0.9]
+  match_algorithm: "greedy"  # Options: greedy, hungarian
+  save_visualizations: true
+  visualization_format: "png"
+  metrics_to_compute:
+    - precision
+    - recall
+    - f1_score
+    - average_precision
+    - mean_average_precision
+
+# File handling settings
+file_handling:
+  supported_image_formats: ["jpg", "jpeg", "png", "bmp", "tiff", "tif"]
+  supported_video_formats: ["mp4", "avi", "mov", "wmv", "mkv"]
+  output_dir: "output"
+  temp_dir: "temp"
+  create_backup: true
+
+# Logging settings
+logging:
+  level: "INFO"
+  format: "<green>{time:YYYY-MM-DD HH:mm:ss}</green> | <level>{level: <8}</level> | <cyan>{name}</cyan>:<cyan>{function}</cyan>:<cyan>{line}</cyan> - <level>{message}</level>"
+  file: "logs/object_detection.log"
+  max_file_size: "10 MB"
+  retention: "7 days"
+
+# Performance settings
+performance:
+  batch_size: 8
+  num_workers: 4
+  use_gpu: true
+  memory_limit: "4GB"
+  enable_multiprocessing: true
+
+# Visualization settings
+visualization:
+  enable_plots: true
+  plot_format: "png"
+  dpi: 300
+  figsize: [12, 8]
+  colors:
+    person: "#FF0000"      # Red
+    car: "#00FF00"         # Green
+    motorcycle: "#0000FF"  # Blue
+    bus: "#FFFF00"         # Yellow
+    truck: "#FF00FF"       # Magenta
+    bicycle: "#00FFFF"     # Cyan
+
+# Export settings
+export:
+  formats: ["json", "csv", "html"]
+  include_visualizations: true
+  compress_outputs: false
+  create_summary_report: true

@@ -1,0 +1,71 @@
+{
+  "sample_image_1.jpg": [
+    {
+      "id": 1,
+      "class_name": "person",
+      "confidence": 0.85,
+      "bbox": {
+        "x1": 105,
+        "y1": 155,
+        "x2": 195,
+        "y2": 345,
+        "width": 90,
+        "height": 190
+      }
+    },
+    {
+      "id": 2,
+      "class_name": "car",
+      "confidence": 0.92,
+      "bbox": {
+        "x1": 305,
+        "y1": 205,
+        "x2": 495,
+        "y2": 345,
+        "width": 190,
+        "height": 140
+      }
+    },
+    {
+      "id": 3,
+      "class_name": "truck",
+      "confidence": 0.45,
+      "bbox": {
+        "x1": 400,
+        "y1": 100,
+        "x2": 600,
+        "y2": 200,
+        "width": 200,
+        "height": 100
+      }
+    }
+  ],
+  "sample_image_2.jpg": [
+    {
+      "id": 4,
+      "class_name": "motorcycle",
+      "confidence": 0.78,
+      "bbox": {
+        "x1": 55,
+        "y1": 105,
+        "x2": 145,
+        "y2": 245,
+        "width": 90,
+        "height": 140
+      }
+    },
+    {
+      "id": 5,
+      "class_name": "bicycle",
+      "confidence": 0.88,
+      "bbox": {
+        "x1": 255,
+        "y1": 125,
+        "x2": 345,
+        "y2": 265,
+        "width": 90,
+        "height": 140
+      }
+    }
+  ]
+}
