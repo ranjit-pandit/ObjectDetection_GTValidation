@@ -1,6 +1,10 @@
 """
 Main Object Detection Module using YOLOv8
 
+Developed by: Ranjit Ajay Pandit
+Date: January 2025
+Email: er.ranjitpandit@gmail.com
+
 This module handles object detection for the following classes:
 1. Person, 2. Car, 3. Bike, 4. Bus, 5. Truck, 6. Motorcycle, 7. Bicycle
 """

@@ -1,6 +1,10 @@
 """
 Ground Truth Validation Module
 
+Developed by: Ranjit Ajay Pandit
+Date: January 2025
+Email: er.ranjitpandit@gmail.com
+
 This module validates object detection results against ground truth annotations
 using IoU, mAP, and mIoU metrics at thresholds 0.5, 0.7, and 0.9.
 """

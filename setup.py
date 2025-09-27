@@ -1,5 +1,9 @@
 """
 Setup script for Object Detection Ground Truth Validation package
+
+Developed by: Ranjit Ajay Pandit
+Date: January 2025
+Email: er.ranjitpandit@gmail.com
 """
 
 from setuptools import setup, find_packages
@@ -17,8 +21,8 @@ with open("requirements.txt", "r") as f:
 setup(
     name="object-detection-gt-validation",
     version="1.0.0",
-    author="Computer Vision Engineer",
-    author_email="cv.engineer@example.com",
+    author="Ranjit Ajay Pandit",
+    author_email="er.ranjitpandit@gmail.com",
     description="Comprehensive validation framework for object detection models against ground truth annotations",
     long_description=long_description,
     long_description_content_type="text/markdown",

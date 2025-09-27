@@ -2,6 +2,10 @@
 """
 Object Detection Ground Truth Validation - Main Entry Point
 
+Developed by: Ranjit Ajay Pandit
+Date: January 2025
+Email: er.ranjitpandit@gmail.com
+
 This script provides a command-line interface for object detection and validation tasks.
 """
 

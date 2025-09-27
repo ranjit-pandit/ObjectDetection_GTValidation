@@ -1,6 +1,10 @@
 """
 IoU (Intersection over Union) Calculator Module
 
+Developed by: Ranjit Ajay Pandit
+Date: January 2025
+Email: er.ranjitpandit@gmail.com
+
 This module provides efficient IoU calculation for bounding boxes
 in various formats and coordinate systems.
 """

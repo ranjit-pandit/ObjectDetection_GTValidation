@@ -1,6 +1,10 @@
 """
 Configuration Manager Module
 
+Developed by: Ranjit Ajay Pandit
+Date: January 2025
+Email: er.ranjitpandit@gmail.com
+
 This module handles configuration loading and management for the object detection
 and validation system.
 """

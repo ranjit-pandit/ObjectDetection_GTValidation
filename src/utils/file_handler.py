@@ -1,6 +1,10 @@
 """
 File Handler Module
 
+Developed by: Ranjit Ajay Pandit
+Date: January 2025
+Email: er.ranjitpandit@gmail.com
+
 This module provides utilities for handling various file formats and input/output operations
 for object detection and validation tasks.
 """

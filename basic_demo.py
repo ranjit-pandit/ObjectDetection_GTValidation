@@ -2,6 +2,10 @@
 """
 Basic Demo Script for Object Detection Ground Truth Validation
 
+Developed by: Ranjit Ajay Pandit
+Date: January 2025
+Email: er.ranjitpandit@gmail.com
+
 This script demonstrates the core functionality using only essential dependencies.
 """
 
